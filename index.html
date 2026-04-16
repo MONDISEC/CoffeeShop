@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Ord rz • Coffee & Cake | Full Experience</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 60% primary — Oat Milk */
+            --primary-bg: #FBF3E8;
+            /* secondary accents */
+            --accent-terracotta: #D97A5C;
+            --accent-dusty-rose: #C88A9E;
+            --accent-sage: #9CAF88;
+            /* deep espresso text */
+            --text-espresso: #3B2B24;
+            /* CTA orange 10% */
+            --cta-orange: #E65100;
+            --cta-hover: #BF360C;
+            --white-soft: #FDF8F2;
+            --border-light: rgba(59, 43, 36, 0.08);
+            --card-shadow: 0 12px 28px -8px rgba(59, 43, 36, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-espresso);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--cta-orange);
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 48px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(230, 81, 0, 0.2);
+            letter-spacing: 0.3px;
+        }
+        .btn:hover {
+            background-color: var(--cta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(230, 81, 0, 0.25);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-espresso);
+            box-shadow: none;
+            border: 1.5px solid var(--text-espresso);
+            padding: 10px 24px;
+        }
+        .btn-outline:hover {
+            background: var(--text-espresso);
+            color: var(--primary-bg);
+        }
+
+        /* header */
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-espresso);
+        }
+        .logo i { color: var(--accent-terracotta); margin-right: 6px; }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 500;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-espresso);
+            font-size: 1.05rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent-terracotta); }
+
+        /* hero split */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin: 32px 0 48px;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+        .accent-line {
+            width: 80px;
+            height: 4px;
+            background: var(--accent-terracotta);
+            margin-bottom: 24px;
+        }
+        .hero-image {
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            aspect-ratio: 1/1;
+        }
+        .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* trust strip */
+        .trust-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            padding: 16px 28px;
+            border-radius: 60px;
+            margin: 24px 0 48px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-light);
+        }
+        .stars { color: #f5b342; letter-spacing: 4px; font-size: 1.3rem; }
+
+        /* section titles */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.75;
+            border-left: 6px solid var(--accent-dusty-rose);
+            padding-left: 20px;
+        }
+
+        /* FULL MENU GRID */
+        .menu-grid-full {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 48px;
+        }
+        .menu-category {
+            background: rgba(255, 250, 245, 0.6);
+            backdrop-filter: blur(2px);
+            padding: 28px 22px;
+            border-radius: 32px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-light);
+        }
+        .menu-category h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .menu-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .item-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #dccfc7;
+        }
+        .item-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .item-title {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .item-price { color: var(--accent-terracotta); font-weight: 700; }
+
+        /* OUR STORY — postcard style */
+        .story-postcard {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            background: var(--white-soft);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin: 60px 0;
+            border: 1px solid var(--border-light);
+        }
+        .story-content {
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .story-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .story-content p {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        .story-image {
+            background: url('https://images.pexels.com/photos/683039/pexels-photo-683039.jpeg?auto=compress&cs=tinysrgb&w=800') center/cover;
+            min-height: 360px;
+        }
+        .signature {
+            margin-top: 20px;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--accent-dusty-rose);
+        }
+
+        /* ORDER PAGE SECTION */
+        .order-section {
+            background: var(--white-soft);
+            border-radius: 40px;
+            padding: 48px 40px;
+            margin: 60px 0;
+            box-shadow: var(--card-shadow);
+        }
+        .order-options {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+        .order-card {
+            flex: 1 1 200px;
+            background: var(--primary-bg);
+            border-radius: 28px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+        .order-card i { font-size: 2.5rem; color: var(--accent-terracotta); margin-bottom: 16px; }
+        .order-card h4 { font-size: 1.6rem; margin-bottom: 16px; }
+        .order-note {
+            margin-top: 32px;
+            font-size: 1rem;
+            background: rgba(201, 138, 158, 0.1);
+            padding: 16px 24px;
+            border-radius: 60px;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0 60px;
+        }
+        .testimonial-card {
+            background: var(--white-soft);
+            border-radius: 32px;
+            padding: 28px 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-light);
+        }
+        .testimonial-stars {
+            color: #f5b342;
+            margin-bottom: 16px;
+            letter-spacing: 3px;
+        }
+        .testimonial-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .customer-name {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* LOCATION & HOURS */
+        .location-module {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            background: var(--white-soft);
+            border-radius: 36px;
+            padding: 32px;
+            margin: 60px 0;
+        }
+        .map-container iframe { width: 100%; height: 260px; border-radius: 24px; }
+
+        /* instagram */
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .insta-card { border-radius: 28px; overflow: hidden; }
+
+        /* footer */
+        .site-footer {
+            margin-top: 70px;
+            padding: 36px 0 24px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        /* responsive */
+        @media (max-width: 900px) {
+            .hero-split, .menu-grid-full, .testimonials-grid, .location-module, .story-postcard {
+                grid-template-columns: 1fr;
+            }
+            .insta-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="logo"><i class="fas fa-mug-hot"></i> ordrz<span>.ca</span></div>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#story">Our Story</a>
+            <a href="#order">Order</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#location">Location</a>
+        </nav>
+    </header>
+
+    <!-- HERO (Home) -->
+    <section id="home" class="hero-split">
+        <div class="hero-content">
+            <div class="accent-line"></div>
+            <h1>Handcrafted Coffee <br>& Decadent Cakes</h1>
+            <p style="font-size:1.2rem; margin-bottom:32px;">Small‑batch roasts, buttery scones, and cakes worth the drive.</p>
+            <div class="hero-buttons" style="display:flex; gap:16px;">
+                <a href="#menu" class="btn"><i class="fas fa-book-open"></i> View Menu</a>
+                <a href="#order" class="btn btn-outline"><i class="fas fa-calendar-check"></i> Order Now</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Latte art">
+        </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+        <span class="trust-text">4.9 ★ (500+ reviews) · "Best scones in the city"</span>
+        <span class="trust-badge" style="background:var(--accent-sage); padding:6px 16px; border-radius:40px;"><i class="fas fa-award"></i> 2025 Reader's Choice</span>
+    </div>
+
+    <!-- FULL MENU SECTION (with all items) -->
+    <section id="menu">
+        <h2 class="section-title">☕ Full Menu · Everything we bake & brew</h2>
+        <div class="section-sub">Fresh daily — from espresso to pastries</div>
+        <div class="menu-grid-full">
+            <!-- Scones & Pastries -->
+            <div class="menu-category">
+                <h3><i class="fas fa-cookie-bite"></i> Scones & Pastries</h3>
+                <div class="menu-item"><div class="item-photo"><img src="food1.jpg"></div><div class="item-details"><div class="item-title">Blueberry Bliss <span class="item-price">R35.00</span></div><div class="item-desc">lemon glaze, wild berries</div></div></div>
+                <div class="menu-item"><div class="item-photo"><img src="food2.jpg"></div><div class="item-details"><div class="item-title">Cinnamon Crunch <span class="item-price">R30.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Classic Butter Scone <span class="item-price">R18.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Almond Croissant <span class="item-price">R15.00</span></div></div></div>
+            </div>
+            <!-- Cakes -->
+            <div class="menu-category">
+                <h3><i class="fas fa-cake"></i> Decadent Cakes</h3>
+                <div class="menu-item"><div class="item-photo"><img src="https://images.pexels.com/photos/2144200/pexels-photo-2144200.jpeg?auto=compress&cs=tinysrgb&w=200"></div><div class="item-details"><div class="item-title">Dark Chocolate Truffle <span class="item-price">R40.00</span></div></div></div>
+                <div class="menu-item"><div class="item-photo"><img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=200"></div><div class="item-details"><div class="item-title">Spiced Carrot <span class="item-price">R35.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Vanilla Bean Cheesecake <span class="item-price">R35.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Lemon Raspberry Layer <span class="item-price">R35.00</span></div></div></div>
+            </div>
+            <!-- Shakes & Drinks -->
+            <div class="menu-category">
+                <h3><i class="fas fa-blender"></i> Signature Shakes</h3>
+                <div class="menu-item"><div class="item-photo"><img src="food4.jpg"></div><div class="item-details"><div class="item-title">Salted Caramel <span class="item-price">R28.00</span></div></div></div>
+                <div class="menu-item"><div class="item-photo"><img src="food3.jpg"></div><div class="item-details"><div class="item-title">Matcha Cloud <span class="item-price">R30.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Double Chocolate <span class="item-price">R30.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Iced Vanilla Latte <span class="item-price">R30.00</span></div></div></div>
+            </div>
+            <!-- Coffee classics (extra category) -->
+            <div class="menu-category">
+                <h3><i class="fas fa-mug-saucer"></i> Coffee & Espresso</h3>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Espresso <span class="item-price">R12.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Cortado <span class="item-price">R12.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Flat White <span class="item-price">R12.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Drip Coffee <span class="item-price">R12.00</span></div></div></div>
+            </div>
+            <div class="menu-category">
+                <h3><i class="fas fa-leaf"></i> Tea & More</h3>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Earl Grey <span class="item-price">R20.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Chai Latte <span class="item-price">R20.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Golden Milk <span class="item-price">R20.00</span></div></div></div>
+            </div>
+            <div class="menu-category">
+                <h3><i class="fas fa-bread-slice"></i> Savory</h3>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Avocado Toast <span class="item-price">R25.00</span></div></div></div>
+                <div class="menu-item"><div class="item-details"><div class="item-title">Ham & Cheese Croissant <span class="item-price">R25.00</span></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY – postcard style -->
+    <section id="story" class="story-postcard">
+        <div class="story-content">
+            <h2>Our story · since 2019</h2>
+            <p>Ord rz began in a tiny Sowetan kitchen with a second‑hand espresso machine and a love for flaky, buttery layers. What started as a weekend pop‑up quickly grew into a neighbourhood staple — a place where the aroma of freshly ground beans mingles with laughter and the clink of ceramic cups.</p>
+            <p>Every cake is layered by hand. Every scone is baked before sunrise. We partner with local roasters and Ontario dairy farms to bring you comfort in every bite. Come as you are — we’ve saved you a seat.</p>
+            <div class="signature">— Sandiso Mondi, founder</div>
+        </div>
+        <div class="story-image"></div>
+    </section>
+
+    <!-- ORDER PAGE SECTION (external links style) -->
+    <section id="order" class="order-section">
+        <h2 class="section-title" style="margin-bottom:8px;">Order online · Pickup or delivery</h2>
+        <p style="font-size:1.2rem;">Choose your favourite way to get Ord rz. No fees on pickup.</p>
+        <div class="order-options">
+            <div class="order-card">
+                <i class="fas fa-store"></i>
+                <h4>Pickup</h4>
+                <p>Ready in 20 min</p>
+                <a href="#" class="btn" style="margin-top:20px;">Order Pickup <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="order-card">
+                <i class="fas fa-motorcycle"></i>
+                <h4>Delivery</h4>
+                <p>via DoorDash / Uber</p>
+                <a href="#" class="btn" style="margin-top:20px;">Start Delivery</a>
+            </div>
+            <div class="order-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h4>Catering</h4>
+                <p>Events & office</p>
+                <a href="#" class="btn btn-outline" style="margin-top:20px;">Inquire</a>
+            </div>
+        </div>
+        <div class="order-note">
+            <i class="fas fa-credit-card"></i> Secure payment · Earn loyalty stars with every order. <a href="#" style="color:var(--accent-terracotta);">Join rewards →</a>
+        </div>
+        <!-- External links suggestion -->
+        <p style="margin-top:28px;"><i class="fas fa-external-link-alt"></i> Also available on: <a href="#" style="margin:0 10px;">Ritual</a> · <a href="#">SkipTheDishes</a> · <a href="#">Google Order</a></p>
+    </section>
+
+    <!-- CUSTOMER TESTIMONIALS -->
+    <section id="testimonials">
+        <h2 class="section-title">Kind words from our guests</h2>
+        <div class="section-sub">Real reviews · real joy</div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <div class="testimonial-text">"The blueberry scone changed my life. Flaky, not too sweet, and the coffee is smooth."</div>
+                <div class="customer-name"><i class="fas fa-user-circle"></i> Olivia Chen</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <div class="testimonial-text">"Cozy atmosphere and the salted caramel shake is unreal. A weekly ritual."</div>
+                <div class="customer-name"><i class="fas fa-user-circle"></i> Marcus V.</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <div class="testimonial-text">"Best carrot cake in the city — and I've tried them all. Staff is so friendly!"</div>
+                <div class="customer-name"><i class="fas fa-user-circle"></i> Samira K.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION & HOURS + GOOGLE MAP (external link style) -->
+    <section id="location" class="location-module">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2887.060844117076!2d-79.3831866845025!3d43.65322627912166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34cb52f7f8b7%3A0x8d94b9a6b7a3b0e6!2sToronto%20City%20Hall!5e0!3m2!1sen!2sca!4v1712100000000" allowfullscreen="" loading="lazy" title="Ord rz map"></iframe>
+        </div>
+        <div class="hours-box">
+            <h4><i class="fas fa-map-pin" style="color:var(--accent-terracotta);"></i> Visit us</h4>
+            <div class="address-line"><i class="fas fa-location-dot"></i> 221B Queen St Soweto, Johannesburg</div>
+            <ul class="hours-list" style="list-style:none; margin-bottom:20px;">
+                <li style="display:flex; justify-content:space-between;">Mon–Fri <span>7am–7pm</span></li>
+                <li style="display:flex; justify-content:space-between;">Saturday <span>8am–8pm</span></li>
+                <li style="display:flex; justify-content:space-between;">Sunday <span>9am–6pm</span></li>
+            </ul>
+            <a href="#" class="btn"><i class="fas fa-directions"></i> Get Directions</a>
+            <p style="margin-top:24px;"><i class="fas fa-phone"></i> +27769761286 •  <i class="fas fa-envelope"></i> hello@ordrz.ca</p>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM FEED (social proof) -->
+    <section>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin:40px 0 20px;">
+            <h3 style="font-size:2rem;"><i class="fab fa-instagram" style="color:var(--accent-dusty-rose);"></i> @ordrz.ca · daily bakes</h3>
+            <a href="#" style="color:var(--text-espresso);">follow <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="insta-grid">
+            <div class="insta-card"><img src="https://images.pexels.com/photos/6205791/pexels-photo-6205791.jpeg?auto=compress&cs=tinysrgb&w=400" alt="insta"></div>
+            <div class="insta-card"><img src="https://images.pexels.com/photos/4927152/pexels-photo-4927152.jpeg?auto=compress&cs=tinysrgb&w=400" alt="insta"></div>
+            <div class="insta-card"><img src="https://images.pexels.com/photos/8275179/pexels-photo-8275179.jpeg?auto=compress&cs=tinysrgb&w=400" alt="insta"></div>
+            <div class="insta-card"><img src="https://images.pexels.com/photos/6205625/pexels-photo-6205625.jpeg?auto=compress&cs=tinysrgb&w=400" alt="insta"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER with additional links -->
+    <footer class="site-footer">
+        <div class="footer-copy">© 2026 Ord rz Café · ordrz.ca  ·  handmade with espresso.</div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#" style="margin-left:20px;"><i class="fas fa-gift"></i> Gift Cards</a>
+            <a href="#">Careers</a>
+        </div>
+    </footer>
+</div>
+<!-- smooth anchor offset (optional) -->
+</body>
+</html>
